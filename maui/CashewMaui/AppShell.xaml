@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="CashewMaui.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:CashewMaui.Views"
+    Shell.BackgroundColor="{StaticResource Background}"
+    Shell.ForegroundColor="#E9ECF1"
+    Shell.TitleColor="#E9ECF1">
+
+  <TabBar>
+    <ShellContent Title="Dashboard" ContentTemplate="{DataTemplate views:DashboardPage}" />
+    <ShellContent Title="Transactions" ContentTemplate="{DataTemplate views:TransactionsPage}" />
+    <ShellContent Title="Budgets" ContentTemplate="{DataTemplate views:BudgetsPage}" />
+    <ShellContent Title="Goals" ContentTemplate="{DataTemplate views:GoalsPage}" />
+  </TabBar>
+</Shell>

@@ -411,3 +411,32 @@ Note: required Firebase.
 ### Long Term Loans
 
 - Long term loans create a goal. However, the goals total is not used. Instead the total of the goal is calculated by totalling the proper polarity of transactions of the opposite type. For example, if it was a loan of 100$ lent out, the initial transaction would be 100$ of negative polarity (expense) and that would be the total of the goal. When a payment is made, it is made in the opposite (positive) polarity (income) and added to the total 'paid back'. We can easily find how much is remaining by taking the difference (or the addition including polarities).
+
+## .NET MAUI version (new)
+
+A MAUI rewrite scaffold now lives in `maui/CashewMaui` and mirrors Cashew's primary workflows:
+
+- Dashboard analytics (income, spend, net and recent activity)
+- Transaction management with support for expense, income, upcoming, subscription, repeating, debt, and credit types
+- Budget creation and monthly limits
+- Goal tracking with incremental progress updates
+- Category/account-ready domain model and JSON import/export persistence
+
+### Run the MAUI app
+
+1. Install the .NET 8 SDK + MAUI workloads.
+2. From `maui/CashewMaui`, run:
+
+```bash
+dotnet build
+```
+
+Then launch on your target platform, e.g.:
+
+```bash
+dotnet build -t:Run -f net8.0-android
+```
+
+### Notes on parity
+
+This rewrite establishes a MAUI architecture and core finance feature set aligned with Cashew's existing behaviors. Advanced Flutter-specific flows (cloud sync, notifications, deep links, and platform-specific integrations) should be ported next using the same model/service foundation in this MAUI project.

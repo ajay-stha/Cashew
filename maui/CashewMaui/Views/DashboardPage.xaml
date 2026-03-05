@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CashewMaui.Views.DashboardPage"
+             Title="Overview"
+             BackgroundColor="{StaticResource Background}">
+  <ScrollView>
+    <VerticalStackLayout Padding="16" Spacing="12">
+      <Frame BackgroundColor="{StaticResource Card}">
+        <VerticalStackLayout Spacing="6">
+          <Label Text="This month" FontAttributes="Bold" FontSize="18" />
+          <Label Text="Income" />
+          <Label Text="{Binding MonthIncome, StringFormat='${0:N2}'}" FontSize="16" />
+          <Label Text="Spent" />
+          <Label Text="{Binding MonthSpent, StringFormat='${0:N2}'}" FontSize="16" />
+          <Label Text="Net" />
+          <Label Text="{Binding MonthNet, StringFormat='${0:N2}'}" FontAttributes="Bold" FontSize="20" TextColor="{StaticResource Primary}" />
+        </VerticalStackLayout>
+      </Frame>
+
+      <Label Text="Recent transactions" FontSize="18" FontAttributes="Bold" />
+      <CollectionView ItemsSource="{Binding RecentTransactions}">
+        <CollectionView.ItemTemplate>
+          <DataTemplate>
+            <Frame BackgroundColor="{StaticResource Card}" Margin="0,0,0,8">
+              <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                <Label Text="{Binding Title}" FontAttributes="Bold" />
+                <Label Grid.Column="1" Text="{Binding Amount, StringFormat='${0:N2}'}" />
+                <Label Grid.Row="1" Text="{Binding Category}" Opacity="0.7" />
+                <Label Grid.Row="1" Grid.Column="1" Text="{Binding Kind}" Opacity="0.7" />
+              </Grid>
+            </Frame>
+          </DataTemplate>
+        </CollectionView.ItemTemplate>
+      </CollectionView>
+    </VerticalStackLayout>
+  </ScrollView>
+</ContentPage>

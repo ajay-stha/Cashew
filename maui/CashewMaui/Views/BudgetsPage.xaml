@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CashewMaui.Views.BudgetsPage"
+             Title="Budgets"
+             BackgroundColor="{StaticResource Background}">
+  <Grid Padding="16" RowDefinitions="Auto,*" RowSpacing="12">
+    <Frame BackgroundColor="{StaticResource Card}">
+      <HorizontalStackLayout Spacing="8">
+        <Entry Placeholder="Budget name" Text="{Binding Name}" WidthRequest="170" />
+        <Entry Placeholder="Limit" Keyboard="Numeric" Text="{Binding Limit}" WidthRequest="110" />
+        <Button Text="Add" Command="{Binding AddBudgetCommand}" BackgroundColor="{StaticResource Primary}" TextColor="Black" />
+      </HorizontalStackLayout>
+    </Frame>
+
+    <CollectionView Grid.Row="1" ItemsSource="{Binding Budgets}">
+      <CollectionView.ItemTemplate>
+        <DataTemplate>
+          <Frame BackgroundColor="{StaticResource Card}" Margin="0,0,0,8">
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+              <Label Text="{Binding Name}" FontAttributes="Bold" />
+              <Label Grid.Column="1" Text="{Binding Limit, StringFormat='${0:N2}'}" />
+              <Label Grid.Row="1" Text="{Binding StartDate, StringFormat='{0:yyyy-MM-dd}'}" Opacity="0.7" />
+              <Label Grid.Row="1" Grid.Column="1" Text="{Binding EndDate, StringFormat='{0:yyyy-MM-dd}'}" Opacity="0.7" />
+            </Grid>
+          </Frame>
+        </DataTemplate>
+      </CollectionView.ItemTemplate>
+    </CollectionView>
+  </Grid>
+</ContentPage>
