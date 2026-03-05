@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Cashew.Maui.Views.TransactionsPage"
+             Title="Transactions">
+    <Grid RowDefinitions="Auto,*" Padding="16">
+        <VerticalStackLayout Spacing="8">
+            <Entry Placeholder="Title" Text="{Binding Title}"/>
+            <Entry Placeholder="Amount (-expense / +income)" Keyboard="Numeric" Text="{Binding Amount}"/>
+            <Entry Placeholder="Category" Text="{Binding Category}"/>
+            <Button Text="Add Transaction" Command="{Binding AddTransactionCommand}"/>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Transactions}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,8">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Title}" FontAttributes="Bold"/>
+                            <Label Text="{Binding Category}" FontSize="12"/>
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" Text="{Binding Amount, StringFormat='{}{0:C}'}" VerticalOptions="Center"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

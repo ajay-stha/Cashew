@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Cashew.Maui.Views.DashboardPage"
+             Title="Dashboard">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="Cashew (MAUI)" FontSize="28" FontAttributes="Bold"/>
+            <Label Text="Current balance"/>
+            <Label Text="{Binding Balance, StringFormat='{}{0:C}'}" FontSize="32" FontAttributes="Bold"/>
+            <Label Text="{Binding TransactionCount, StringFormat='Transactions: {0}'}"/>
+            <Label Text="{Binding BudgetCount, StringFormat='Budgets: {0}'}"/>
+            <Label Text="{Binding GoalCount, StringFormat='Goals: {0}'}"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

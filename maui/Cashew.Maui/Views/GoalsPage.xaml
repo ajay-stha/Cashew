@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Cashew.Maui.Views.GoalsPage"
+             Title="Goals">
+    <Grid RowDefinitions="Auto,*" Padding="16">
+        <VerticalStackLayout Spacing="8">
+            <Entry Placeholder="Goal Name" Text="{Binding GoalName}"/>
+            <Entry Placeholder="Target Amount" Keyboard="Numeric" Text="{Binding TargetAmount}"/>
+            <Button Text="Add Goal" Command="{Binding AddGoalCommand}"/>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Goals}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,8">
+                        <Label Text="{Binding Name}" FontAttributes="Bold"/>
+                        <Label Grid.Column="1" Text="{Binding TargetAmount, StringFormat='Target: {0:C}'}"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
