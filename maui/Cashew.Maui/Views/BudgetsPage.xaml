@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Cashew.Maui.Views.BudgetsPage"
+             Title="Budgets">
+    <Grid RowDefinitions="Auto,*" Padding="16">
+        <VerticalStackLayout Spacing="8">
+            <Entry Placeholder="Budget Name" Text="{Binding BudgetName}"/>
+            <Entry Placeholder="Spending Limit" Keyboard="Numeric" Text="{Binding SpendingLimit}"/>
+            <Button Text="Add Budget" Command="{Binding AddBudgetCommand}"/>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Budgets}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="*,Auto" Padding="0,8">
+                        <Label Text="{Binding Name}" FontAttributes="Bold"/>
+                        <Label Grid.Column="1" Text="{Binding SpendingLimit, StringFormat='{}{0:C}'}"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
