@@ -56,7 +56,9 @@ public sealed class GoalsViewModel : BaseViewModel
     {
         if (SelectedGoal is null || ProgressToAdd <= 0) return;
 
-        await _repository.AddGoalProgressAsync(SelectedGoal.Id, ProgressToAdd);
+        var goalId = SelectedGoal.Id;
+        await _repository.AddGoalProgressAsync(goalId, ProgressToAdd);
         await LoadAsync();
+        SelectedGoal = Goals.FirstOrDefault(g => g.Id == goalId);
     }
 }

@@ -24,7 +24,7 @@ public sealed class FinanceRepository : IFinanceRepository
         {
             query = query.Where(t =>
                 t.Title.Contains(search, StringComparison.OrdinalIgnoreCase) ||
-                t.Notes.Contains(search, StringComparison.OrdinalIgnoreCase) ||
+                (t.Notes ?? string.Empty).Contains(search, StringComparison.OrdinalIgnoreCase) ||
                 t.Category.Contains(search, StringComparison.OrdinalIgnoreCase));
         }
 
@@ -66,34 +66,66 @@ public sealed class FinanceRepository : IFinanceRepository
 
     public async Task AddBudgetAsync(Budget budget)
     {
-        _state.Budgets.Add(budget);
-        await SaveAsync();
+        await _lock.WaitAsync();
+        try
+        {
+            _state.Budgets.Add(budget);
+            await SaveAsync();
+        }
+        finally
+        {
+            _lock.Release();
+        }
     }
 
     public Task<IReadOnlyList<Goal>> GetGoalsAsync() => Task.FromResult<IReadOnlyList<Goal>>(_state.Goals.ToList());
 
     public async Task AddGoalProgressAsync(Guid goalId, decimal amount)
     {
-        var index = _state.Goals.FindIndex(g => g.Id == goalId);
-        if (index < 0) return;
+        await _lock.WaitAsync();
+        try
+        {
+            var index = _state.Goals.FindIndex(g => g.Id == goalId);
+            if (index < 0) return;
 
-        var goal = _state.Goals[index];
-        _state.Goals[index] = goal with { Progress = Math.Clamp(goal.Progress + amount, 0, goal.Target) };
-        await SaveAsync();
+            var goal = _state.Goals[index];
+            _state.Goals[index] = goal with { Progress = Math.Clamp(goal.Progress + amount, 0, goal.Target) };
+            await SaveAsync();
+        }
+        finally
+        {
+            _lock.Release();
+        }
     }
 
     public async Task AddGoalAsync(Goal goal)
     {
-        _state.Goals.Add(goal);
-        await SaveAsync();
+        await _lock.WaitAsync();
+        try
+        {
+            _state.Goals.Add(goal);
+            await SaveAsync();
+        }
+        finally
+        {
+            _lock.Release();
+        }
     }
 
     public Task<IReadOnlyList<Category>> GetCategoriesAsync() => Task.FromResult<IReadOnlyList<Category>>(_state.Categories.ToList());
 
     public async Task AddCategoryAsync(Category category)
     {
-        _state.Categories.Add(category);
-        await SaveAsync();
+        await _lock.WaitAsync();
+        try
+        {
+            _state.Categories.Add(category);
+            await SaveAsync();
+        }
+        finally
+        {
+            _lock.Release();
+        }
     }
 
     public Task<string> ExportJsonAsync() => Task.FromResult(JsonSerializer.Serialize(_state, JsonOptions));
@@ -109,13 +141,13 @@ public sealed class FinanceRepository : IFinanceRepository
 
     public decimal GetMonthlySpent(DateTime month)
     {
-        var tx = _state.Transactions.Where(t => t.Date.Year == month.Year && t.Date.Month == month.Month);
+        var tx = _state.Transactions.Where(t => t.Completed && t.Date.Year == month.Year && t.Date.Month == month.Month);
         return tx.Where(t => t.Amount < 0).Sum(t => Math.Abs(t.Amount));
     }
 
     public decimal GetMonthlyIncome(DateTime month)
     {
-        var tx = _state.Transactions.Where(t => t.Date.Year == month.Year && t.Date.Month == month.Month);
+        var tx = _state.Transactions.Where(t => t.Completed && t.Date.Year == month.Year && t.Date.Month == month.Month);
         return tx.Where(t => t.Amount > 0).Sum(t => t.Amount);
     }
 

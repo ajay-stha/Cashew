@@ -29,6 +29,7 @@ public sealed class DashboardViewModel : BaseViewModel
 
     public async Task LoadAsync()
     {
+        if (IsBusy) return;
         IsBusy = true;
         var now = DateTime.Now;
         MonthIncome = _repository.GetMonthlyIncome(now);
